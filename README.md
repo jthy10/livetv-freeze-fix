@@ -1,10 +1,13 @@
-# ts-tei-filter
+# livetv-freeze-fix
 
 Stops live TV from freezing when the antenna signal has a short dip.
 
 It's a small proxy that sits between your TV server (Tvheadend) and your media
 server (Jellyfin) and throws away the packets your tuner already marked as
 damaged. One Python file, no dependencies, no re-encoding.
+
+The script and service are called `ts-tei-filter`, after the error flag they look
+for (TEI) in the TV stream (TS).
 
 ## Is this your problem?
 
@@ -49,8 +52,8 @@ You need Python 3.8 or newer and systemd. Run this on the machine that runs
 Tvheadend and Jellyfin:
 
 ```sh
-git clone https://github.com/jthy10/ts-tei-filter
-cd ts-tei-filter
+git clone https://github.com/jthy10/livetv-freeze-fix
+cd livetv-freeze-fix
 sudo install -m 755 ts_tei_filter.py /usr/local/bin/
 sudo install -m 644 ts-tei-filter.service /etc/systemd/system/
 sudo systemctl daemon-reload
