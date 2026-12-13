@@ -1,0 +1,13 @@
+[Unit]
+Description=Drop damaged MPEG-TS packets between TV server and client
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/ts_tei_filter.py --upstream http://127.0.0.1:9981 --port 9983
+Restart=always
+RestartSec=2
+DynamicUser=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
